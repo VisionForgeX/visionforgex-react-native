@@ -1,5 +1,5 @@
 import { EVENT_NAME, eventEmitter, nativeModule } from './native';
-import type { VfxEvent, VfxFormat, VfxOptions, VfxRevenue, VfxShowCallbacks, VfxShowResult, VfxStatus } from './types';
+import type { VfxEvent, VfxFormat, VfxOptions, VfxPassEvent, VfxRevenue, VfxShowCallbacks, VfxShowResult, VfxStatus } from './types';
 
 type Payload = { kind: string; [k: string]: unknown };
 type Subscription = { remove(): void };
@@ -56,7 +56,7 @@ export class VfxFullScreen {
  */
 export const VisionForgeX = {
   /** This package's version. */
-  version: '1.0.1',
+  version: '1.1.0',
 
   /** Starts the SDK; resolves when it is ready or has found out why it is not. Calling it again does nothing new. */
   initialize(appKey: string, options: VfxOptions = {}): Promise<VfxStatus> {
@@ -99,6 +99,27 @@ export const VisionForgeX = {
 
   /** Sends the events waiting now (they are sent by themselves too). */
   flush: (): Promise<void> => nativeModule().flush(),
+
+  // ---- the ad-free pass (native SDKs 1.4.0): VisionForgeX decides the offer; the app sells it and grants it ----
+
+  /** True while the user has an ad-free pass: the formats VisionForgeX chose stop (rewarded never). */
+  isAdFree: (): Promise<boolean> => nativeModule().isAdFree(),
+  /** When the pass ends (ms since 1970); 0 when there is none. */
+  adFreeUntil: (): Promise<number> => nativeModule().adFreeUntil(),
+  /** Starts the pass, or makes it longer, once the app's purchase of it succeeded: its hours, 0 = for good. */
+  grantAdFree: (hours: number): Promise<void> => nativeModule().grantAdFree(Math.max(0, Math.floor(hours))),
+  /** Ends the pass now (a refunded purchase, for example). */
+  clearAdFree: (): Promise<void> => nativeModule().clearAdFree(),
+  /** True when VisionForgeX offers a pass in this app now and the user has none. */
+  hasPassOffer: (): Promise<boolean> => nativeModule().hasPassOffer(),
+  /** Shows the offer now, from the app's own "Remove ads" button. False when there is nothing to offer. */
+  showPassOffer: (): Promise<boolean> => nativeModule().showPassOffer(),
+  /** The pass's news: a purchase request, or the pass changing. Returns a subscription: call `.remove()` to stop. */
+  onPass(f: (e: VfxPassEvent) => void): Subscription {
+    return onNative((p) => {
+      if (p.kind === 'pass') f({ kind: p.event === 'purchase' ? 'purchase' : 'changed', productId: String(p.productId ?? ''), hours: Number(p.hours ?? 0), active: p.active === true, untilMs: Number(p.untilMs ?? 0) });
+    });
+  },
 
   /** Every ad event as it happens. Returns a subscription: call `.remove()` to stop. */
   onEvent(f: (e: VfxEvent) => void): Subscription {
