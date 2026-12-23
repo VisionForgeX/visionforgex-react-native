@@ -18,7 +18,7 @@ npm install github:VisionForgeX/visionforgex-react-native#1.1.0
 `cd ios && pod install`:
 
 ```ruby
-pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.4.0'
+pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.4.1'
 ```
 
 **Android**: in `android/app/src/main/AndroidManifest.xml`, inside `<application>`, the App ID shown on your app's page
