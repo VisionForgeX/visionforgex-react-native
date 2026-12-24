@@ -15,6 +15,12 @@ export interface NativeApi {
   openAdInspector(): Promise<void>;
   settingsSource(): Promise<string>;
   flush(): Promise<void>;
+  isAdFree(): Promise<boolean>;
+  adFreeUntil(): Promise<number>;
+  grantAdFree(hours: number): Promise<void>;
+  clearAdFree(): Promise<void>;
+  hasPassOffer(): Promise<boolean>;
+  showPassOffer(): Promise<boolean>;
   addListener(name: string): void;
   removeListeners(count: number): void;
 }

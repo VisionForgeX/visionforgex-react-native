@@ -67,6 +67,7 @@ class VisionForgeXModule: RCTEventEmitter {
                 for (k, v) in e.details { d[k] = self?.plain(v) ?? "\(v)" }
                 self?.emit(["kind": "event", "type": e.type, "placement": e.placement, "format": e.format.wire, "time": e.time, "details": d])
             }
+            VisionForgeX.passListener = RnPassRelay(self)
             VisionForgeX.revenueListener = { [weak self] r in
                 self?.emit(["kind": "revenue", "placement": r.placement, "format": r.format.wire, "valueMicros": r.valueMicros, "currency": r.currency, "precision": r.precision, "source": r.source as Any])
             }
@@ -145,4 +146,30 @@ class VisionForgeXModule: RCTEventEmitter {
 
     @objc(flush:reject:)
     func flush(_ resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) { VisionForgeX.flush(); resolve(nil) }
+
+    // the ad-free pass (SDK 1.4.0): the platform decides the offer; the app sells it and grants it
+    @objc(isAdFree:reject:)
+    func isAdFree(_ resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) { resolve(VisionForgeX.isAdFree) }
+    @objc(adFreeUntil:reject:)
+    func adFreeUntil(_ resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) { let u = VisionForgeX.adFreeUntil; resolve(u == Int64.max ? 8.64e15 : Double(u)) }
+    @objc(grantAdFree:resolve:reject:)
+    func grantAdFree(_ hours: NSNumber, resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) { VisionForgeX.grantAdFree(hours: hours.intValue); resolve(nil) }
+    @objc(clearAdFree:reject:)
+    func clearAdFree(_ resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) { VisionForgeX.clearAdFree(); resolve(nil) }
+    @objc(hasPassOffer:reject:)
+    func hasPassOffer(_ resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) { resolve(VisionForgeX.hasPassOffer) }
+    @objc(showPassOffer:reject:)
+    func showPassOffer(_ resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) {
+        DispatchQueue.main.async { if let vc = self.topViewController() { resolve(VisionForgeX.showPassOffer(from: vc)) } else { resolve(false) } }
+    }
+    func emitPass(_ m: [String: Any]) { emit(m) }
 }
+
+/// The ad-free pass's news, passed on to JavaScript as "pass" events.
+private final class RnPassRelay: VfxPassListener {
+    private weak var module: VisionForgeXModule?
+    init(_ m: VisionForgeXModule) { module = m }
+    func onPurchaseRequested(productId: String, hours: Int) { module?.emitPass(["kind": "pass", "event": "purchase", "productId": productId, "hours": hours]) }
+    func onPassChanged(active: Bool, untilMs: Int64) { module?.emitPass(["kind": "pass", "event": "changed", "active": active, "untilMs": untilMs == Int64.max ? 8.64e15 : Double(untilMs)]) }
+}
+

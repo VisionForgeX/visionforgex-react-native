@@ -58,6 +58,19 @@ export interface VfxEvent {
 }
 
 /** What one impression earned, as Google reported it (its paid event): for Firebase, AppsFlyer, Adjust. */
+/**
+ * The ad-free pass's news (`VisionForgeX.onPass`): `purchase`, the user chose to buy: sell `productId` with the app's
+ * own billing, then call `VisionForgeX.grantAdFree(hours)`; `changed`, the pass started, grew or ended.
+ */
+export interface VfxPassEvent {
+  kind: 'purchase' | 'changed';
+  productId: string;
+  hours: number;
+  active: boolean;
+  /** When the pass ends (ms since 1970); 0 when it is over. */
+  untilMs: number;
+}
+
 export interface VfxRevenue {
   placement: string;
   format: VfxFormat | '';

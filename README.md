@@ -9,7 +9,7 @@ Needs a React Native app with native modules (not Expo Go; Expo works with a dev
 ## Add it
 
 ```sh
-npm install github:VisionForgeX/visionforgex-react-native#1.0.1
+npm install github:VisionForgeX/visionforgex-react-native#1.1.0
 ```
 
 (Once the package is on npm this becomes `npm install @visionforgex/react-native-sdk`.)
@@ -18,7 +18,7 @@ npm install github:VisionForgeX/visionforgex-react-native#1.0.1
 `cd ios && pod install`:
 
 ```ruby
-pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.3.0'
+pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.4.1'
 ```
 
 **Android**: in `android/app/src/main/AndroidManifest.xml`, inside `<application>`, the App ID shown on your app's page
@@ -82,6 +82,26 @@ runs, with no JavaScript to write: **AppsFlyer** 6.15 or newer (`react-native-ap
 (`react-native-adjust`). Add and start that tool as its own guide says; VisionForgeX finds it in the app and never starts
 or sets it up. Not in the app: nothing is sent. Demo ads are never sent. Don't also send `onRevenue` to the same tool from
 your own code, or each impression counts twice. Needs the native SDKs 1.3.0, which this package uses from 1.0.1.
+
+## The ad-free pass (1.1.0)
+
+When VisionForgeX switches it on for the app, users are offered a break from ads: watch a short video, or buy "remove
+ads". The offer, its timing and words come from VisionForgeX. Buying needs the app's own billing (for example
+`react-native-iap`):
+
+```ts
+const sub = VisionForgeX.onPass(async (e) => {
+  if (e.kind === 'purchase') {
+    // sell e.productId with your billing library; when the purchase succeeds:
+    await VisionForgeX.grantAdFree(e.hours); // 0 = for good
+  } else {
+    setAdFree(e.active);
+  }
+});
+```
+
+`VisionForgeX.showPassOffer()` opens the offer from a "Remove ads" button of your own; `isAdFree()` and `clearAdFree()`
+do what they say. Rewarded ads are never removed. Needs the native SDKs 1.4.0.
 
 ## Status
 

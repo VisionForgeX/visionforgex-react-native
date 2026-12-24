@@ -15,6 +15,12 @@ const native = {
   openAdInspector: jest.fn(),
   settingsSource: jest.fn(),
   flush: jest.fn(),
+  isAdFree: jest.fn(),
+  adFreeUntil: jest.fn(),
+  grantAdFree: jest.fn(),
+  clearAdFree: jest.fn(),
+  hasPassOffer: jest.fn(),
+  showPassOffer: jest.fn(),
   addListener: jest.fn(),
   removeListeners: jest.fn(),
 };
@@ -96,3 +102,30 @@ test('a missing native module gives an error that says what to do', () => {
   delete NativeModules.VisionForgeXModule;
   expect(() => VisionForgeX.isReady()).toThrow(/not linked/);
 });
+
+test('the ad-free pass: its calls reach the native side, and its news arrives typed', async () => {
+  native.isAdFree.mockResolvedValue(true);
+  native.adFreeUntil.mockResolvedValue(1800000000000);
+  native.hasPassOffer.mockResolvedValue(false);
+  native.showPassOffer.mockResolvedValue(true);
+  expect(await VisionForgeX.isAdFree()).toBe(true);
+  expect(await VisionForgeX.adFreeUntil()).toBe(1800000000000);
+  expect(await VisionForgeX.hasPassOffer()).toBe(false);
+  expect(await VisionForgeX.showPassOffer()).toBe(true);
+  await VisionForgeX.grantAdFree(167.9);
+  await VisionForgeX.clearAdFree();
+  expect(native.grantAdFree).toHaveBeenCalledWith(167);
+  expect(native.clearAdFree).toHaveBeenCalled();
+  const got: unknown[] = [];
+  const sub = VisionForgeX.onPass((e) => got.push(e));
+  emitNative('vfx', { kind: 'pass', event: 'purchase', productId: 'remove_ads_week', hours: 168 });
+  emitNative('vfx', { kind: 'pass', event: 'changed', active: true, untilMs: 1800000000000 });
+  emitNative('vfx', { kind: 'revenue', placement: 'lv' });
+  sub.remove();
+  emitNative('vfx', { kind: 'pass', event: 'changed', active: false, untilMs: 0 });
+  expect(got).toEqual([
+    { kind: 'purchase', productId: 'remove_ads_week', hours: 168, active: false, untilMs: 0 },
+    { kind: 'changed', productId: '', hours: 0, active: true, untilMs: 1800000000000 },
+  ]);
+});
+

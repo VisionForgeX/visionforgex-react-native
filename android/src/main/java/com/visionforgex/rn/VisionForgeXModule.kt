@@ -73,6 +73,14 @@ class VisionForgeXModule(private val ctx: ReactApplicationContext) : ReactContex
             if (source != null) m.putString("source", source)
             emit(m)
         }
+        VisionForgeX.setPassListener(object : com.visionforgex.ads.VfxPassListener {
+            override fun onPurchaseRequested(productId: String, hours: Int) {
+                val m = Arguments.createMap(); m.putString("kind", "pass"); m.putString("event", "purchase"); m.putString("productId", productId); m.putInt("hours", hours); emit(m)
+            }
+            override fun onPassChanged(active: Boolean, untilMs: Long) {
+                val m = Arguments.createMap(); m.putString("kind", "pass"); m.putString("event", "changed"); m.putBoolean("active", active); m.putDouble("untilMs", if (untilMs == Long.MAX_VALUE) 8.64e15 else untilMs.toDouble()); emit(m)
+            }
+        })
         val activity = currentActivity
         var answered = false
         main.post {
@@ -96,6 +104,14 @@ class VisionForgeXModule(private val ctx: ReactApplicationContext) : ReactContex
     @ReactMethod fun setMuted(muted: Boolean, promise: Promise) { VisionForgeX.setMuted(muted); promise.resolve(null) }
     @ReactMethod fun settingsSource(promise: Promise) { promise.resolve(VisionForgeX.settingsSource()) }
     @ReactMethod fun flush(promise: Promise) { VisionForgeX.flush(); promise.resolve(null) }
+
+    // the ad-free pass (SDK 1.4.0): the platform decides the offer; the app sells it and grants it
+    @ReactMethod fun isAdFree(promise: Promise) { promise.resolve(VisionForgeX.isAdFree()) }
+    @ReactMethod fun adFreeUntil(promise: Promise) { promise.resolve(VisionForgeX.adFreeUntil().let { if (it == Long.MAX_VALUE) 8.64e15 else it.toDouble() }) }
+    @ReactMethod fun grantAdFree(hours: Double, promise: Promise) { VisionForgeX.grantAdFree(hours.toInt()); promise.resolve(null) }
+    @ReactMethod fun clearAdFree(promise: Promise) { VisionForgeX.clearAdFree(); promise.resolve(null) }
+    @ReactMethod fun hasPassOffer(promise: Promise) { promise.resolve(VisionForgeX.hasPassOffer()) }
+    @ReactMethod fun showPassOffer(promise: Promise) { val a = currentActivity; if (a == null) promise.resolve(false) else main.post { promise.resolve(VisionForgeX.showPassOffer(a)) } }
 
     @ReactMethod
     fun showPrivacyOptions(promise: Promise) {
