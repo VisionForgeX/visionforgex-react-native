@@ -9,6 +9,7 @@ const native = {
   show: jest.fn(),
   preloadAll: jest.fn(),
   setKeyValue: jest.fn(),
+  setRewardUser: jest.fn(),
   isPrivacyOptionsRequired: jest.fn(),
   showPrivacyOptions: jest.fn(),
   setMuted: jest.fn(),
@@ -96,6 +97,13 @@ test('the small calls go to the native side', async () => {
   expect(native.setKeyValue.mock.calls).toEqual([['level', '12'], ['level', null]]);
   await VisionForgeX.setMuted(true);
   expect(native.setMuted).toHaveBeenCalledWith(true);
+});
+
+test('setRewardUser passes the player and the data, null when none', async () => {
+  await VisionForgeX.setRewardUser('player-42', 'level=7');
+  await VisionForgeX.setRewardUser('player-43');
+  await VisionForgeX.setRewardUser(null);
+  expect(native.setRewardUser.mock.calls).toEqual([['player-42', 'level=7'], ['player-43', null], [null, null]]);
 });
 
 test('a missing native module gives an error that says what to do', () => {

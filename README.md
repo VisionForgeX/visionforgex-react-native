@@ -18,7 +18,7 @@ npm install github:VisionForgeX/visionforgex-react-native#1.1.0
 `cd ios && pod install`:
 
 ```ruby
-pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.4.1'
+pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.5.0'
 ```
 
 **Android**: in `android/app/src/main/AndroidManifest.xml`, inside `<application>`, the App ID shown on your app's page
@@ -102,6 +102,20 @@ const sub = VisionForgeX.onPass(async (e) => {
 
 `VisionForgeX.showPassOffer()` opens the offer from a "Remove ads" button of your own; `isAdFree()` and `clearAdFree()`
 do what they say. Rewarded ads are never removed. Needs the native SDKs 1.4.0.
+
+## Rewarded ad verification (1.2.0)
+
+For games where a reward is worth something: Google confirms each rewarded ad watched to the end, and VisionForgeX passes
+the reward on to your game's server, signed, so a player cannot fake one. Name the player once they are known:
+
+```ts
+await VisionForgeX.setRewardUser('player-42');            // or ('player-42', 'level=7') with data of your own
+await VisionForgeX.setRewardUser(null);                   // on sign-out
+```
+
+Keep rewarding in `onReward` at once, as before. Nothing changes until it is switched on for the app on
+apps.visionforgex.com, where its page shows the address to give Ad Manager and how your server checks the signature.
+Needs the native SDKs 1.5.0.
 
 ## Status
 
