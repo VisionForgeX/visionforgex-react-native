@@ -10,6 +10,7 @@ RCT_EXTERN_METHOD(load:(NSString *)placement format:(NSString *)format resolve:(
 RCT_EXTERN_METHOD(show:(NSString *)placement format:(NSString *)format id:(nonnull NSNumber *)id resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject)
 RCT_EXTERN_METHOD(preloadAll:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject)
 RCT_EXTERN_METHOD(setKeyValue:(NSString *)key value:(NSString *)value resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject)
+RCT_EXTERN_METHOD(setTrafficSource:(NSString *)source campaign:(NSString *)campaign resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject)
 RCT_EXTERN_METHOD(setRewardUser:(NSString *)userId customData:(NSString *)customData resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject)
 RCT_EXTERN_METHOD(isPrivacyOptionsRequired:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject)
 RCT_EXTERN_METHOD(showPrivacyOptions:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject)
