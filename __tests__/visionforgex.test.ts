@@ -10,6 +10,7 @@ const native = {
   preloadAll: jest.fn(),
   setKeyValue: jest.fn(),
   setRewardUser: jest.fn(),
+  setTrafficSource: jest.fn(),
   isPrivacyOptionsRequired: jest.fn(),
   showPrivacyOptions: jest.fn(),
   setMuted: jest.fn(),
@@ -104,6 +105,13 @@ test('setRewardUser passes the player and the data, null when none', async () =>
   await VisionForgeX.setRewardUser('player-43');
   await VisionForgeX.setRewardUser(null);
   expect(native.setRewardUser.mock.calls).toEqual([['player-42', 'level=7'], ['player-43', null], [null, null]]);
+});
+
+test('setTrafficSource passes the source and the campaign, null when none', async () => {
+  await VisionForgeX.setTrafficSource('meta', 'summer_sale');
+  await VisionForgeX.setTrafficSource('organic');
+  await VisionForgeX.setTrafficSource(null);
+  expect(native.setTrafficSource.mock.calls).toEqual([['meta', 'summer_sale'], ['organic', null], [null, null]]);
 });
 
 test('a missing native module gives an error that says what to do', () => {

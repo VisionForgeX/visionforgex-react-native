@@ -56,7 +56,7 @@ export class VfxFullScreen {
  */
 export const VisionForgeX = {
   /** This package's version. */
-  version: '1.2.0',
+  version: '1.3.0',
 
   /** Starts the SDK; resolves when it is ready or has found out why it is not. Calling it again does nothing new. */
   initialize(appKey: string, options: VfxOptions = {}): Promise<VfxStatus> {
@@ -90,6 +90,15 @@ export const VisionForgeX = {
    */
   setRewardUser: (userId: string | null, customData?: string | null): Promise<void> =>
     nativeModule().setRewardUser(userId, customData ?? null),
+
+  /**
+   * Lifetime value: where this install came from, when the app knows it (e.g. 'meta' and the campaign's name, from its
+   * AppsFlyer or Adjust attribution). Kept on the device; sent only when VisionForgeX has lifetime value on for the app.
+   * On Android, without it, Google Play's install referrer is used when the app has Google's Install Referrer library.
+   * Null removes it.
+   */
+  setTrafficSource: (source: string | null, campaign?: string | null): Promise<void> =>
+    nativeModule().setTrafficSource(source, campaign ?? null),
 
   /** Whether the app must offer a "Privacy options" button (users in the EEA, UK, Switzerland, some US states). */
   isPrivacyOptionsRequired: (): Promise<boolean> => nativeModule().isPrivacyOptionsRequired(),

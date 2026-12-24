@@ -18,7 +18,7 @@ npm install github:VisionForgeX/visionforgex-react-native#1.1.0
 `cd ios && pod install`:
 
 ```ruby
-pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.5.0'
+pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.6.0'
 ```
 
 **Android**: in `android/app/src/main/AndroidManifest.xml`, inside `<application>`, the App ID shown on your app's page
@@ -116,6 +116,18 @@ await VisionForgeX.setRewardUser(null);                   // on sign-out
 Keep rewarding in `onReward` at once, as before. Nothing changes until it is switched on for the app on
 apps.visionforgex.com, where its page shows the address to give Ad Manager and how your server checks the signature.
 Needs the native SDKs 1.5.0.
+
+## Lifetime value (1.3.0)
+
+VisionForgeX shows what a new user is worth from ads, day by day after install, by country, app version and traffic
+source. To know each install's source, pass what your attribution tool found:
+
+```ts
+await VisionForgeX.setTrafficSource('meta', 'summer_sale');   // e.g. from AppsFlyer's or Adjust's attribution
+```
+
+On Android the SDK otherwise reads Google Play's install referrer, when the app has Google's Install Referrer library.
+It starts once lifetime value is switched on for the app on apps.visionforgex.com. Needs the native SDKs 1.6.0.
 
 ## Status
 

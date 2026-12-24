@@ -10,6 +10,7 @@ export interface NativeApi {
   preloadAll(): Promise<void>;
   setKeyValue(key: string, value: string | null): Promise<void>;
   setRewardUser(userId: string | null, customData: string | null): Promise<void>;
+  setTrafficSource(source: string | null, campaign: string | null): Promise<void>;
   isPrivacyOptionsRequired(): Promise<boolean>;
   showPrivacyOptions(): Promise<string | null>;
   setMuted(muted: boolean): Promise<void>;
