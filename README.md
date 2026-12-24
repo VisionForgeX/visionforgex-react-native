@@ -131,4 +131,4 @@ It starts once lifetime value is switched on for the app on apps.visionforgex.co
 
 ## Status
 
-1.0.1 (on the native SDKs 1.3.0) is released on GitHub (19 Nov 2026); 1.0.0 was 15 Nov 2026. Its TypeScript layer is tested; the Android and iOS modules are built by this repository's CI on every push.
+1.3.1 (on the native SDKs 1.7: Android 1.7.0, iOS 1.7.1) lets VisionForgeX ask Prebid bidders for rewarded, rewarded interstitial and app open ads too; nothing to change in your code. 1.0.1 (on the native SDKs 1.3.0) is released on GitHub (19 Nov 2026); 1.0.0 was 15 Nov 2026. Its TypeScript layer is tested; the Android and iOS modules are built by this repository's CI on every push.
