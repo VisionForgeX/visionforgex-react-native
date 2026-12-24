@@ -123,6 +123,11 @@ class VisionForgeXModule: RCTEventEmitter {
         VisionForgeX.setKeyValue(key, value); resolve(nil)
     }
 
+    @objc(setRewardUser:customData:resolve:reject:)
+    func setRewardUser(_ userId: String?, customData: String?, resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) {
+        VisionForgeX.setRewardUser(userId, customData); resolve(nil)
+    }
+
     @objc(isPrivacyOptionsRequired:reject:)
     func isPrivacyOptionsRequired(_ resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) { resolve(VisionForgeX.isPrivacyOptionsRequired) }
 

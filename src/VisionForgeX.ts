@@ -56,7 +56,7 @@ export class VfxFullScreen {
  */
 export const VisionForgeX = {
   /** This package's version. */
-  version: '1.1.0',
+  version: '1.2.0',
 
   /** Starts the SDK; resolves when it is ready or has found out why it is not. Calling it again does nothing new. */
   initialize(appKey: string, options: VfxOptions = {}): Promise<VfxStatus> {
@@ -81,6 +81,15 @@ export const VisionForgeX = {
    * Keys: lowercase letters, digits and _, at most 20; "vfx_" is ours. Null removes it.
    */
   setKeyValue: (key: string, value: string | null): Promise<void> => nativeModule().setKeyValue(key, value),
+
+  /**
+   * Rewarded ad verification: the app's own ID for the player (and, optionally, its own data, up to 256 characters),
+   * which Google sends back with every verified reward so the game's server knows whom to reward. Used only when
+   * VisionForgeX has rewarded ad verification on for the app; call it at sign-in, and with null at sign-out. Never an
+   * email address or anything personal: an ID of your own.
+   */
+  setRewardUser: (userId: string | null, customData?: string | null): Promise<void> =>
+    nativeModule().setRewardUser(userId, customData ?? null),
 
   /** Whether the app must offer a "Privacy options" button (users in the EEA, UK, Switzerland, some US states). */
   isPrivacyOptionsRequired: (): Promise<boolean> => nativeModule().isPrivacyOptionsRequired(),

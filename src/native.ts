@@ -9,6 +9,7 @@ export interface NativeApi {
   show(placement: string, format: string, id: number): Promise<{ shown: boolean; reason?: string | null }>;
   preloadAll(): Promise<void>;
   setKeyValue(key: string, value: string | null): Promise<void>;
+  setRewardUser(userId: string | null, customData: string | null): Promise<void>;
   isPrivacyOptionsRequired(): Promise<boolean>;
   showPrivacyOptions(): Promise<string | null>;
   setMuted(muted: boolean): Promise<void>;

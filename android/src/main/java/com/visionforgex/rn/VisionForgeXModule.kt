@@ -100,6 +100,7 @@ class VisionForgeXModule(private val ctx: ReactApplicationContext) : ReactContex
     @ReactMethod fun load(placement: String, format: String, promise: Promise) { main.post { fullScreen(placement, format)?.load(); promise.resolve(null) } }
     @ReactMethod fun preloadAll(promise: Promise) { main.post { VisionForgeX.preloadAll(); promise.resolve(null) } }
     @ReactMethod fun setKeyValue(key: String, value: String?, promise: Promise) { VisionForgeX.setKeyValue(key, value); promise.resolve(null) }
+    @ReactMethod fun setRewardUser(userId: String?, customData: String?, promise: Promise) { VisionForgeX.setRewardUser(userId, customData); promise.resolve(null) }
     @ReactMethod fun isPrivacyOptionsRequired(promise: Promise) { promise.resolve(VisionForgeX.isPrivacyOptionsRequired()) }
     @ReactMethod fun setMuted(muted: Boolean, promise: Promise) { VisionForgeX.setMuted(muted); promise.resolve(null) }
     @ReactMethod fun settingsSource(promise: Promise) { promise.resolve(VisionForgeX.settingsSource()) }
